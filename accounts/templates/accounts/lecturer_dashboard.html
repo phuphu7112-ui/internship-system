@@ -1,0 +1,24 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Lecturer Review Queue{% endblock %}
+{% block content %}
+<h1>Lecturer Review Queue</h1>
+<table border="1" cellpadding="6">
+<tr><th>Student</th><th>Company</th><th>Position</th><th>Status</th><th>Update</th></tr>
+{% for item in requests %}
+<tr>
+<td>{{ item.student.username }}</td><td>{{ item.company_name }}</td><td>{{ item.position }}</td><td>{{ item.status }}</td>
+<td>
+<form method="post" action="{% url 'update_request_status' item.pk %}">
+{% csrf_token %}
+<select name="status">
+<option value="Pending" {% if item.status == 'Pending' %}selected{% endif %}>Pending</option>
+<option value="Approved" {% if item.status == 'Approved' %}selected{% endif %}>Approved</option>
+<option value="Rejected" {% if item.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+</select>
+<button type="submit">Save</button>
+</form>
+</td>
+</tr>
+{% empty %}<tr><td colspan="5">No requests yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

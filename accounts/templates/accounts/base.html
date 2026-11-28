@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Smart Internship Management{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #26344a;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: #172b4d;
+            color: white;
+            min-height: 65px;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #5eead4;
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: 80vh;
+            padding: 25px;
+        }
+
+        /* Messages */
+        .message {
+            max-width: 1100px;
+            margin: 15px auto;
+            padding: 12px 18px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 18px;
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .main-content {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="{% url 'dashboard' %}" class="logo">
+            Smart Internship
+        </a>
+
+        <div class="nav-links">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+
+                <a href="{% url 'profile' %}">My Profile</a>
+
+                {% if user.groups.all %}
+                    {% for group in user.groups.all %}
+                        {% if group.name == 'Student' %}
+                            <a href="{% url 'create_request' %}">
+                                Internship Requests
+                            </a>
+                        {% elif group.name == 'Lecturer' %}
+                            <a href="{% url 'lecturer_dashboard' %}">
+                                Internship Requests
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+
+                {% if user.is_superuser %}
+                    <a href="/admin/">Admin</a>
+                {% endif %}
+
+                <a href="{% url 'logout' %}">Logout</a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <main class="main-content">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        DTI412 · Smart Internship Management System
+    </footer>
+
+</body>
+</html>

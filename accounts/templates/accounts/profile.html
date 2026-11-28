@@ -1,0 +1,11 @@
+{% extends 'accounts/base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h1>My Profile</h1>
+<p>Username: {{ profile_user.username }}</p>
+<p>Full Name: {{ profile_user.get_full_name }}</p>
+<p>Email: {{ profile_user.email }}</p>
+<p>Student ID: {{ profile_user.student_id }}</p>
+<p>Faculty: {{ profile_user.faculty }}</p>
+<p>Role: {% for group in profile_user.groups.all %}{{ group.name }} {% empty %}No group assigned{% endfor %}</p>
+{% endblock %}
